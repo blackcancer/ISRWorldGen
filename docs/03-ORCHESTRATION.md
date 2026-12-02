@@ -61,7 +61,13 @@ Toute transition externe ou à état non gérée ferme la garde : il est interdi
 
 ## Circuit direct de revue
 
-Le développeur adresse directement au relecteur désigné le commit et les preuves de sa mission. Le relecteur adresse directement au développeur un `REJECT` ordinaire avec références `fichier:ligne` et correctifs attendus ; le développeur amende le commit et le resoumet au même relecteur. Ces itérations normales restent silencieuses vers l’intégrateur, qui ne les relaie pas. Seul l’`ACCEPT` final, soutenu par les preuves, remonte directement du relecteur à l’intégrateur.
+Avant toute intégration, le candidat passe deux revues successives par deux agents distincts de l’auteur et l’un de l’autre. Cette règle s’applique à tous les lots, y compris aux changements documentaires et au chantier tectonique ; elle complète les mentions d’un relecteur unique dans les autres sections.
+
+1. Le développeur adresse directement au premier relecteur le commit, les exigences et les preuves de sa mission. Celui-ci vérifie conformité, corrections, cas limites et pertinence des tests.
+2. Après le premier `ACCEPT`, le développeur transmet le même candidat et ses preuves au second relecteur. Celui-ci mène sa propre analyse du diff et des exigences ; il contrôle aussi les hypothèses, les risques d’intégration et les besoins des lots consommateurs. Le premier avis ne remplace pas cette analyse indépendante.
+3. Chaque relecteur transmet directement à l’intégrateur son `ACCEPT` final, identifié par auteur, commit exact, périmètre, preuves et limites. L’intégrateur n’intègre qu’avec les deux `ACCEPT` portant sur le même commit final. Son contrôle et les régressions après fusion ne remplacent aucune revue.
+
+Chaque relecteur adresse directement au développeur un `REJECT` ordinaire avec références `fichier:ligne` et correctifs attendus. Le développeur corrige puis resoumet ; ces itérations normales restent silencieuses vers l’intégrateur, qui ne les relaie pas. Toute modification du candidat, y compris après un `ACCEPT` ou pendant la préparation de fusion, exige une nouvelle validation explicite des deux relecteurs sur le candidat final. Cette validation peut cibler le delta et ses impacts en réutilisant les preuves encore applicables. L’absence d’un second avis, un `REJECT` non résolu ou deux avis visant des commits différents interdit l’intégration.
 
 Une escalade vers l’intégrateur n’est admise que pour une ambiguïté de contrat, une autorité manquante, un risque de sécurité, un conflit de périmètre ou deux corrections sans progrès mesurable. Il peut alors attribuer un développeur ou un expert de niveau supérieur. Un circuit direct indisponible est un blocage explicite ; il ne peut pas être contourné par un relais de l’intégrateur.
 

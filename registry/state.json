@@ -53,9 +53,10 @@
         "local:.local/L00C/cmdline-semantic-f5-transaction-pwsh.json",
         "local:.local/L00C/55bd4bdeb0d049009610a12aa80fdf66/evidence-final/T00-04-05-06.json",
         "local:.local/L00C/55bd4bdeb0d049009610a12aa80fdf66/evidence-final/oracle-final.json",
-        "local:.local/L00C/client-529d14bca8b044d08a4ba37b014fe87f/result.json"
+        "local:.local/L00C/client-529d14bca8b044d08a4ba37b014fe87f/result.json",
+        "worklogs/RESUME-20261202.md"
       ],
-      "blocker": "T00-04 et T00-05 sont PASS et le sous-scope serveur T00-06 est PASS après 8 sessions Visual Studio sur d0dad191. Le segment client littéral reste NOT_RUN : le profil F5 authentifié charge le runtime puis s'arrête sur 'Cached session key is invalid, require login'. Une réauthentification utilisateur est nécessaire avant les cinq retours menu et la création du second monde ; aucune saisie de secret ni sauvegarde personnelle n'a été tentée."
+      "blocker": "Requalification requise : worklogs/L00-C.md:154-157 supersède les anciens résultats moteur ; T00-04, T00-05 et T00-06 restent NOT_RUN sur le candidat intégré courant. À la reprise du 2026-12-02, constat intégrateur : installation 1.23 distincte du verrou historique 1.22.7 et capacité MCP Visual Studio absente. Aucun runtime tenté dans cette reprise. Vérifier cible, capacités et garde avant toute recette ; voir worklogs/RESUME-20261202.md."
     },
     "L01-A": {
       "status": "DONE",

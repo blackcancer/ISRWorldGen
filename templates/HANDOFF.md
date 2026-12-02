@@ -16,6 +16,14 @@ Ajouter métriques, unités et conditions froid/chaud, avec seed/config/commit. 
 
 Pour toute sortie spatiale, référencer les PNG et `manifest.json` produits suivant [la cartographie de recette](../docs/15-CARTOGRAPHIE-DE-RECETTE.md), avec leur chemin, hash, emprise, palette et l’oracle numérique associé. Une image seule ne vaut pas preuve de conformité.
 
+## Deux revues avant intégration
+Deux agents distincts de l’auteur et l’un de l’autre rendent successivement leur avis. Renseigner les avis réellement reçus ; une case vide n’est jamais un `ACCEPT`. Les deux validations doivent porter sur le même commit final. Toute modification impose leur revalidation explicite, ciblée sur le delta et ses impacts.
+
+| Revue | Agent relecteur | Commit exact validé | Verdict | Rapport, preuves et limites |
+|---|---|---|---|---|
+| 1 — conformité et correction | À désigner | À renseigner | EN_ATTENTE | À renseigner |
+| 2 — analyse indépendante et anticipation des consommateurs | À désigner | À renseigner | EN_ATTENTE | À renseigner |
+
 ## Contrats et impacts
 Aucun changement / proposition précise. Lister consommateurs touchés, besoin de re-générer goldens ou modifier schéma/version. Ne pas présenter un changement silencieux de contrat comme une simple refactorisation.
 
